@@ -1,0 +1,86 @@
+{
+  "description": "SDGSAT-1 nighttime change detection benchmark (light-difference pseudo-label, fast scheme)",
+  "image_2022": "GHS_SDGSAT1_RGB_TOTAL_POPLAIN_E2022_54009_40.tif",
+  "image_2023": "GHS_SDGSAT1_RGB_TOTAL_POPLAIN_E2023_54009_40.tif",
+  "normalization": "clip(uint16, 0, 255) -> uint8 (approx /255, shared linear scale between dates)",
+  "brightness": "per-pixel channel mean over 3 channels",
+  "difference": "D = |B_u8 - A_u8| / 255, channel-mean",
+  "denoise": "3x3 median filter on D (scipy.ndimage.median_filter, mode=nearest)",
+  "threshold_percentile": 92,
+  "image_shape": [
+    5000,
+    15000,
+    3
+  ],
+  "image_dtype": "uint16",
+  "raw_2022": {
+    "min": 0,
+    "max": 2773,
+    "mean": 7.9111011866666665
+  },
+  "raw_2023": {
+    "min": 0,
+    "max": 3048,
+    "mean": 7.933531204444445
+  },
+  "D_quantiles": {
+    "p50": 0.006535947788506746,
+    "p80": 0.027450980618596077,
+    "p90": 0.05359477177262306,
+    "p92": 0.06535947322845459,
+    "p95": 0.0941176488995552,
+    "p99": 0.2078431397676468
+  },
+  "threshold_value": 0.06535947322845459,
+  "change_pixel_fraction": 0.07877906666666666,
+  "tile_size": 256,
+  "tiles_grid": [
+    19,
+    58
+  ],
+  "total_tiles": 1102,
+  "dropped_bottom_rows": 136,
+  "dropped_right_cols": 152,
+  "split": {
+    "train": {
+      "row_range": [
+        0,
+        13
+      ],
+      "rows": 13,
+      "tiles": 754,
+      "tiles_with_change": 748,
+      "change_pixels": 4631030,
+      "total_pixels": 49414144,
+      "near_black_no_change": 0,
+      "change_pixel_fraction": 0.09371871341128564
+    },
+    "val": {
+      "row_range": [
+        13,
+        16
+      ],
+      "rows": 3,
+      "tiles": 174,
+      "tiles_with_change": 171,
+      "change_pixels": 571759,
+      "total_pixels": 11403264,
+      "near_black_no_change": 0,
+      "change_pixel_fraction": 0.05013994238842493
+    },
+    "test": {
+      "row_range": [
+        16,
+        19
+      ],
+      "rows": 3,
+      "tiles": 174,
+      "tiles_with_change": 167,
+      "change_pixels": 536195,
+      "total_pixels": 11403264,
+      "near_black_no_change": 0,
+      "change_pixel_fraction": 0.04702118621475395
+    }
+  },
+  "elapsed_seconds": 82.5798511505127
+}
